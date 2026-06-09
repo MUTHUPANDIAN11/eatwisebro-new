@@ -1,0 +1,14 @@
+Release signing configuration for EatWisely Android builds:
+
+Keystore path: android/app/upload-keystore.jks
+Keystore password: EatWisely2024!
+Key alias: upload
+Key password: EatWisely2024!
+
+The project is configured to load these values from android/key.properties.
+
+To build a release APK/AAB:
+  flutter build apk --release
+  flutter build appbundle --release
+
+Note: Do not commit the keystore to a public repo if this is a real app. This file is for local usage and debugging.

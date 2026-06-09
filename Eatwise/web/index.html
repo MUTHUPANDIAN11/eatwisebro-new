@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="EatWisely - AI-powered Ayurvedic food analysis combining 5,000-year-old wisdom with modern nutritional science. Scan food products to get personalized health insights and recommendations.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="EatWisely - Ayurvedic Food Analysis">
+  <link rel="apple-touch-icon" href="logo.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="logo.jpg"/>
+
+  <title>EatWisely - Ayurvedic Food Compatibility</title>
+  <link rel="manifest" href="manifest.json">
+  
+  <!-- Google Sign-In Configuration - UPDATED for eatwiselybro-55a75 -->
+  <meta name="google-signin-client_id" content="95265449953-72omd189s6ksuaus8ojg450e8985a8rh.apps.googleusercontent.com">
+  
+  <!-- Additional OAuth Configuration -->
+  <meta name="google-signin-scope" content="profile email">
+  <meta name="google-signin-cookiepolicy" content="single_host_origin">
+  
+  <!-- Google Identity Services -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  
+  <!-- Firebase SDK for Web (Updated to v11) -->
+  <script src="https://www.gstatic.com/firebasejs/11.0.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/11.0.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/11.0.0/firebase-storage-compat.js"></script>
+  
+  <!-- Firebase Configuration - UPDATED for eatwiselybro-55a75 -->
+  <script>
+    // Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyApuYGBiLfgZH3_eeu5J5xgWjjDD22joH8",
+      authDomain: "eatwiselybro-55a75.firebaseapp.com",
+      projectId: "eatwiselybro-55a75",
+      storageBucket: "eatwiselybro-55a75.firebasestorage.app",
+      messagingSenderId: "95265449953",
+      appId: "1:95265449953:web:c314c8d04278ea4b5f14a0",
+      measurementId: "G-MZK59431L1"
+    };
+    
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+  </script>
+</head>
+<body>
+  <!-- index.html ke <head> section mein add karo -->
+
+
+  <!-- Auto-update and cache busting script -->
+  <script>
+    // Generate unique version based on timestamp
+    const appVersion = Date.now();
+    
+    // Function to check for updates and reload if needed
+    function checkForUpdates() {
+      fetch('/version.json?v=' + Date.now(), { cache: 'no-cache' })
+        .then(response => response.json())
+        .then(data => {
+          const currentVersion = localStorage.getItem('app_version');
+          if (currentVersion && currentVersion !== data.version) {
+            // New version detected, show update notification
+            if (confirm('A new version is available! Click OK to update.')) {
+              localStorage.setItem('app_version', data.version);
+              window.location.reload(true);
+            }
+          } else {
+            localStorage.setItem('app_version', data.version);
+          }
+        })
+        .catch(() => {
+          // If version check fails, continue normally
+        });
+    }
+    
+    // Check for updates every 30 seconds
+    setInterval(checkForUpdates, 30000);
+    
+    // Check immediately on load
+    setTimeout(checkForUpdates, 5000);
+    
+    // Smart cache management - preserve user data but update app
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function(registrations) {
+        for(let registration of registrations) {
+          registration.update();
+        }
+      });
+      
+      // Only clear app cache, preserve Firebase data
+      if ('caches' in window) {
+        caches.keys().then(function(names) {
+          for (let name of names) {
+            // Only clear app cache, not Firebase or user data cache
+            if (name.includes('flutter') || name.includes('app')) {
+              caches.delete(name);
+            }
+          }
+        });
+      }
+    }
+    
+    // Force reload on focus if there's been an update
+    window.addEventListener('focus', function() {
+      setTimeout(checkForUpdates, 1000);
+    });
+  </script>
+  
+  <script>
+    // Load flutter bootstrap with cache busting
+    const script = document.createElement('script');
+    script.src = 'flutter_bootstrap.js?v=' + Date.now();
+    script.async = true;
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>

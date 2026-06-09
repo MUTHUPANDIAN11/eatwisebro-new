@@ -1,0 +1,11 @@
+# Ignore local virtual environment and python build artifacts
+functions/venv/
+functions/.venv/
+functions/__pycache__/
+functions/*.pyc
+/.idea
+.vscode
+/.DS_Store
+npm-debug.log
+node_modules
+/.firebase
