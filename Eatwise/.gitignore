@@ -1,0 +1,132 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Firebase config files (security)
+**/google-services.json
+**/GoogleService-Info.plist
+firebase-debug.log
+.env
+
+# Keystore files (security)
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# API keys and sensitive data
+key.properties
+local.properties
+secrets.json
+
+# Python virtual environment
+functions/venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Node modules
+node_modules/
+
+# Temporary files
+*.tmp
+*.temp
+
+# OS files
+Thumbs.db
+
+# Test files and debugging scripts
+test_*.py
+*_test.py
+check_*.py
+validate_*.py
+oauth_credentials_check.py
+comprehensive_auth_check.py
+final_oauth_check.py
+quick_auth_fix.py
+reset_firestore.py
+simple_score_test.py
+test_auth_comprehensive.py
+test_consistency_images.py
+test_detailed_response.py
+test_lays_scoring.py
+test_new_auth.py
+test_oauth_fix.py
+test_user_specific_features.py
+test_with_real_image.py
+validate_oauth_apk.py
+
+# Batch files
+*.bat
+*.ps1
+
+# Documentation that's not needed for public repo
+DATABASE_FIX_COMPLETE.md
+ENHANCED_PROMPT_SYSTEM.md
+GOOGLE_PLAY_STORE_GUIDE.md
+GOOGLE_SIGNIN_FIX.md
+IMPLEMENTATION_COMPLETE.md
+MATHEMATICAL_SCORING_SYSTEM.md
+OPENAI_MATHEMATICAL_PROMPT.md
+PRIVACY_POLICY_SETUP.md
+README_AUTO_UPDATE.md
+SOLUTION_SUMMARY.md
+UPDATE_SUMMARY.md
+URGENT_OAUTH_FIX.md
+fix_google_signin_complete.md
+fix_oauth_firebase.md
+
+# Test images
+test_food_image.jpg
+test_images/
+
+# Backup files
+pubspec_backup.yaml
+pubspec_clean.yaml
+build.gradle.backup
+
+.cxx
