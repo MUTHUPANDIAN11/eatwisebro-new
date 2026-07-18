@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: eatwiselybro-backend
+    env: node
+    plan: free
+    region: oregon
+    buildCommand: "npm install"
+    startCommand: "npm start"
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SWAGGER_SERVER_URL
+        value: https://wiselybro-backend.onrender.com
+      - key: FIREBASE_PROJECT_ID
+        sync: false          # set in Render dashboard
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: LLM_PREFER
+        value: auto
+      - key: ALLOWED_ORIGINS
+        value: "*"

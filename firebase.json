@@ -1,0 +1,87 @@
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "storage": {
+    "rules": "storage.rules"
+  },
+  "functions": {
+    "source": "functions",
+    "runtime": "python311"
+  },
+  "hosting": {
+    "public": "build/web",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "headers": [
+      {
+        "source": "/version.json",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "**/*.@(js|css|html)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "max-age=0, must-revalidate"
+          }
+        ]
+      }
+    ],
+    "rewrites": [
+      {
+        "source": "/api/analyze_food",
+        "function": "analyze"
+      },
+      {
+        "source": "/api/analyzeFood",
+        "function": "analyzeFood"
+      },
+      {
+        "source": "/api/analyze",
+        "function": "analyze"
+      },
+      {
+        "source": "/api/compare", 
+        "function": "compare"
+      },
+      {
+        "source": "/api/health",
+        "function": "health"
+      },
+      {
+        "source": "/api/daily_nutrition_ai",
+        "function": "daily_nutrition_ai"
+      },
+      {
+        "source": "/api/food_fact",
+        "function": "food_fact"
+      },
+      {
+        "source": "/api/get_user_scans",
+        "function": "get_user_scans"
+      },
+      {
+        "source": "/api/get_user_today_scans",
+        "function": "get_user_today_scans"
+      },
+      {
+        "source": "/api/get_highest_scores",
+        "function": "get_highest_scores"
+      },
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}
